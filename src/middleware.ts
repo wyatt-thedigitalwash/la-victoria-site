@@ -11,6 +11,7 @@ const PUBLIC_PATHS = new Set([
   "/parking",
   "/private-dining",
   "/tequila-lockers",
+  "/gift-cards",
   "/reservations",
   // Unlisted listings to-do list for the owner: reachable by link, noindex.
   "/lv-tasks-7k2m",

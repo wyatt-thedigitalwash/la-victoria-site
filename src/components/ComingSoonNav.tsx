@@ -154,8 +154,8 @@ export default function ComingSoonNav() {
           </Link>
 
           {/* Desktop links */}
-          <div className="hidden lg:flex items-center gap-7 xl:gap-9">
-            <ul className="flex items-center gap-6 xl:gap-8">
+          <div className="hidden lg:flex items-center gap-6 xl:gap-9">
+            <ul className="flex items-center gap-5 xl:gap-8">
               {PAGE_LINKS.map((link) => {
                 const current = pathname === link.href;
                 return (

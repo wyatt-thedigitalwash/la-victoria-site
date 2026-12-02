@@ -1,6 +1,7 @@
 /**
- * The restaurant's listings to-do list, shown at the unlisted /lv-tasks-7k2m.
- * One task per directory, with plain-language steps and the page to open.
+ * The restaurant's to-do list, shown at the unlisted /lv-tasks-7k2m: what the
+ * website still needs from them, then one task per directory, each with
+ * plain-language steps and the page to open.
  * Ticks live in the visitor's browser only (see components/tasks/ListingTasks.tsx).
  */
 export type Task = { id: string; title: string; steps: string[]; note?: string; links?: [string, string][] };
@@ -17,6 +18,49 @@ export const DETAILS: [string, string][] = [
 
 const KIT = "Brand Kit → 06 Directories";
 const OT = "https://www.opentable.com/r/la-victoria-reservations-tampa";
+const SEND = "Send it to The Digital Wash and we'll update the website.";
+
+/** Things only the restaurant can give us, each holding up a page on the site. */
+export const WEBSITE_TASKS: Task[] = [
+  {
+    id: "gift-cards",
+    title: "Gift cards: check the eGift Card Shop",
+    steps: [
+      "Your eGift Card Shop link is already on the website. Thank you!",
+      "Open the shop and check that guests can add a personal message and choose a delivery date. The Gift Cards page mentions both.",
+      "If either one is missing, tell The Digital Wash and we'll change the wording on the page.",
+    ],
+    links: [["Your eGift Card Shop", "https://order.toasttab.com/egiftcards/la-victoria-new-105-west-tyler-street"]],
+  },
+  {
+    id: "parking",
+    title: "Parking: confirm three details on the new Parking page",
+    steps: [
+      "The AVE garage: if the validation QR code opens a web link, send us that link and we'll add a Validate Parking button to the page.",
+      "TECO North Lot: confirm the address guests should drive to. We have 874 N. Tampa Street.",
+      "Anchor Garage: confirm it's open to the public only on weekday evenings and weekends.",
+      "Tell us whether you offer valet. If you do, send the price and hours.",
+      SEND,
+    ],
+  },
+  {
+    id: "instagram",
+    title: "Instagram: connect your account for the Photos page",
+    steps: [
+      "Make sure you can sign in to the @lavictoriatampa Instagram account.",
+      "Tell The Digital Wash a good time. We'll send a link to connect the account: you sign in and approve, and it takes about two minutes.",
+      "Tick this once it's connected. Your latest posts then show on the Photos page.",
+    ],
+  },
+  {
+    id: "cafe-hours",
+    title: "Café hours: confirm which days you're open",
+    steps: [
+      "Your printed café menu says 9:00 AM–2:00 PM daily. The website says Monday to Friday, 9 AM–2 PM.",
+      "Tell us which is right. We'll fix the website, and you can check your Google listing shows the same hours.",
+    ],
+  },
+];
 
 export const LISTING_TASKS: Task[] = [
   {
@@ -179,4 +223,10 @@ export const LISTING_TASKS: Task[] = [
     ],
     links: [["Tampa Local Listings", "https://tampalocallistings.com/"]],
   },
+];
+
+/** The page shows each group under its own heading, website tasks first. */
+export const TASK_GROUPS: { title: string; tasks: Task[] }[] = [
+  { title: "For the website", tasks: WEBSITE_TASKS },
+  { title: "Directory listings", tasks: LISTING_TASKS },
 ];

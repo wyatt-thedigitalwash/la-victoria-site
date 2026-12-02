@@ -9,7 +9,7 @@ import { DETAILS } from "@/lib/listing-tasks";
  */
 export const metadata: Metadata = {
   title: { absolute: "Your to-do list | La Victoria" },
-  description: "The directory listings to claim and complete for La Victoria in downtown Tampa.",
+  description: "What the website needs from La Victoria, and the directory listings to claim and complete.",
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
   alternates: {},
   openGraph: undefined,
@@ -33,9 +33,6 @@ export default function ListingTasksPage() {
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_50%_at_80%_20%,_rgba(124,101,51,0.12)_0%,_transparent_70%)]" />
         </div>
         <div className="relative z-10 mx-auto w-full max-w-[720px]">
-          <p className="font-mono text-[11px] tracking-[4px] uppercase mb-5" style={{ color: "#F4D47C" }}>
-            Listings
-          </p>
           <h1
             className="font-body text-[clamp(32px,5vw,48px)] font-light italic leading-[1.3]"
             style={{ color: CREAM }}
@@ -43,8 +40,9 @@ export default function ListingTasksPage() {
             Your to-do list
           </h1>
           <p className="mt-5 font-body text-[16px] font-normal leading-[1.8]" style={{ color: "rgba(252, 233, 199, 0.7)" }}>
-            Click the button, make the change, tick the box. The profile picture and cover for each
-            platform are in the brand kit under <span style={{ color: CREAM }}>06 Directories</span>, already sized.
+            First, a few things the website needs from you. Then the directory listings: click the
+            button, make the change, tick the box. The profile picture and cover for each platform
+            are in the brand kit under <span style={{ color: CREAM }}>06 Directories</span>, already sized.
           </p>
         </div>
       </section>
@@ -58,7 +56,7 @@ export default function ListingTasksPage() {
             <dl className="grid grid-cols-1 gap-y-3 sm:grid-cols-[max-content_1fr] sm:gap-x-8 sm:gap-y-2">
               {DETAILS.map(([k, v]) => (
                 <div key={k} className="contents">
-                  <dt className="font-mono text-[11px] tracking-[3px] uppercase pt-[3px]" style={{ color: "#7C6533" }}>
+                  <dt className="font-body text-[14px] font-normal" style={{ color: "#7C6533" }}>
                     {k}
                   </dt>
                   <dd className="font-body text-[15px] font-medium" style={{ color: INK }}>

@@ -20,41 +20,6 @@ export const metadata: Metadata = {
   },
 };
 
-const FEATURES = [
-  {
-    title: "Yours Alone",
-    description: "A private locker at La Victoria, reserved in your name.",
-  },
-  {
-    title: "Always Ready",
-    description: "Your bottle is here between visits, waiting for the next pour.",
-  },
-  {
-    title: "Limited by Design",
-    description: "There are only so many lockers on the wall. Once they are claimed, they are claimed.",
-  },
-] as const;
-
-const STEPS = [
-  {
-    number: "01",
-    title: "Request",
-    description: "Share your contact details in the form below. It takes less than a minute.",
-  },
-  {
-    number: "02",
-    title: "We Reach Out",
-    description:
-      "A member of our team contacts you personally with availability, membership details, and next steps.",
-  },
-  {
-    number: "03",
-    title: "Claim Your Locker",
-    description:
-      "Choose your bottle and make the locker yours. If every locker is spoken for, you hold a place on the waitlist.",
-  },
-] as const;
-
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -68,6 +33,9 @@ const breadcrumbSchema = {
     },
   ],
 };
+
+const BODY = "font-body text-[16px] font-normal leading-[1.9]";
+const SOFT_TEXT = "rgba(252, 233, 199, 0.7)";
 
 function SectionHeading({ children, className = "" }: { children: string; className?: string }) {
   return (
@@ -139,91 +107,17 @@ export default function TequilaLockersPage() {
 
           <ScrollReveal delay={150}>
             <SectionHeading className="mb-6">Oak, Glass, and Warm Light</SectionHeading>
-            <p
-              className="font-body text-[16px] font-normal leading-[1.8]"
-              style={{ color: "rgba(252, 233, 199, 0.7)" }}
-            >
+            <p className={BODY} style={{ color: SOFT_TEXT }}>
               Set into the wall at La Victoria, each locker is built from oak,
               framed in black, and lit from within. It keeps your bottle
               between visits, so the pour you love is already here when you
               sit down.
             </p>
-
-            <ul className="mt-10 flex flex-col">
-              {FEATURES.map((feature) => (
-                <li
-                  key={feature.title}
-                  className="py-5"
-                  style={{ borderTop: "1px solid rgba(244, 212, 124, 0.12)" }}
-                >
-                  <h3
-                    className="font-mono text-[12px] font-bold tracking-[3px] uppercase mb-2"
-                    style={{ color: "#F4D47C" }}
-                  >
-                    {feature.title}
-                  </h3>
-                  <p
-                    className="font-body text-[15px] font-normal leading-[1.7]"
-                    style={{ color: "rgba(252, 233, 199, 0.7)" }}
-                  >
-                    {feature.description}
-                  </p>
-                </li>
-              ))}
-            </ul>
+            <p className={`${BODY} mt-5`} style={{ color: SOFT_TEXT }}>
+              Every locker is reserved in your name, and there are only so many
+              on the wall. Once they&apos;re claimed, they&apos;re claimed.
+            </p>
           </ScrollReveal>
-        </div>
-      </section>
-
-      {/* ── How It Works ── */}
-      <section
-        data-bg="deep"
-        className="px-6 py-20 md:py-32"
-        style={{
-          background: `
-            radial-gradient(ellipse 60% 60% at 20% 30%, rgba(77, 24, 7, 0.16) 0%, transparent 70%),
-            radial-gradient(ellipse 50% 60% at 80% 70%, rgba(124, 101, 51, 0.1) 0%, transparent 70%),
-            #1A1508
-          `,
-        }}
-      >
-        <div className="mx-auto max-w-[1100px]">
-          <ScrollReveal className="text-center">
-            <SectionHeading>Three Steps to Your Own Locker</SectionHeading>
-          </ScrollReveal>
-
-          <ol className="mt-14 grid grid-cols-1 gap-10 md:mt-20 md:grid-cols-3 md:gap-12">
-            {STEPS.map((step, i) => (
-              <li key={step.number}>
-                <ScrollReveal delay={i * 150}>
-                  <div
-                    className="pt-6"
-                    style={{ borderTop: "1px solid rgba(244, 212, 124, 0.25)" }}
-                  >
-                    <p
-                      className="font-mono text-[11px] tracking-[3px] mb-4"
-                      style={{ color: "#C4A882" }}
-                      aria-hidden="true"
-                    >
-                      {step.number}
-                    </p>
-                    <h3
-                      className="font-mono text-[14px] font-bold tracking-[3px] uppercase mb-3"
-                      style={{ color: "#F4D47C" }}
-                    >
-                      {step.title}
-                    </h3>
-                    <p
-                      className="font-body text-[15px] font-normal leading-[1.8]"
-                      style={{ color: "rgba(252, 233, 199, 0.7)" }}
-                    >
-                      {step.description}
-                    </p>
-                  </div>
-                </ScrollReveal>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
@@ -237,13 +131,12 @@ export default function TequilaLockersPage() {
         <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-12 md:grid-cols-[5fr_6fr] md:gap-20">
           <ScrollReveal>
             <SectionHeading className="mb-6">Tell Us Where to Reach You</SectionHeading>
-            <p
-              className="font-body text-[16px] font-normal leading-[1.8]"
-              style={{ color: "rgba(252, 233, 199, 0.7)" }}
-            >
-              Leave your details and a member of our team will be in touch
-              with availability, membership details, and everything that comes
-              with holding a locker at La Victoria.
+            <p className={BODY} style={{ color: SOFT_TEXT }}>
+              Leave your details and a member of our team will reach out
+              personally with availability, membership details, and everything
+              that comes with holding a locker at La Victoria. If every locker
+              is already spoken for, we&apos;ll hold your place on the
+              waitlist.
             </p>
           </ScrollReveal>
 

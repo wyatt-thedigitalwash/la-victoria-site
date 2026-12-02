@@ -14,6 +14,9 @@ export const RESERVE = OPENTABLE_RID
   ? { href: "/reservations", external: false }
   : { href: OPENTABLE_URL, external: true };
 
+/** Toast eGift Card Shop, where guests buy a gift card. Every gift card button reads from this. */
+export const TOAST_GIFT_CARD_SHOP_URL = "https://order.toasttab.com/egiftcards/la-victoria-new-105-west-tyler-street";
+
 /** Main site links, shared by the nav and footer. */
 export const NAV_LINKS: { label: string; href: string; external?: boolean }[] = [
   { label: "Menus", href: "/menus" },
@@ -21,6 +24,7 @@ export const NAV_LINKS: { label: string; href: string; external?: boolean }[] = 
   { label: "Parking", href: "/parking" },
   { label: "Private Dining", href: "/private-dining" },
   { label: "Tequila Lockers", href: "/tequila-lockers" },
+  { label: "Gift Cards", href: "/gift-cards" },
   { label: "Careers", href: "/careers" },
   { label: "Reservations", href: RESERVE.href, external: RESERVE.external },
 ];

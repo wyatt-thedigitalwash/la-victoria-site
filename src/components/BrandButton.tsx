@@ -61,6 +61,7 @@ export default function BrandButton({
   tone,
   small,
   external = false,
+  nofollow = false,
   ariaLabel,
   className = "",
   onClick,
@@ -69,7 +70,10 @@ export default function BrandButton({
   children: React.ReactNode;
   tone?: Tone;
   small?: boolean;
+  /** Opens in a new tab. */
   external?: boolean;
+  /** Tells search engines not to follow the link, e.g. to a third-party checkout. */
+  nofollow?: boolean;
   ariaLabel?: string;
   className?: string;
   onClick?: () => void;
@@ -79,7 +83,7 @@ export default function BrandButton({
       href={href}
       onClick={onClick}
       aria-label={ariaLabel}
-      {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+      {...(external && { target: "_blank", rel: `${nofollow ? "nofollow " : ""}noopener noreferrer` })}
       className={`${BUTTON_CLASS} ${className}`}
     >
       <ButtonFace tone={tone} small={small}>
