@@ -56,7 +56,7 @@ export const WEBSITE_TASKS: Task[] = [
     id: "cafe-hours",
     title: "Café hours: confirm which days you're open",
     steps: [
-      "Your printed café menu says 9:00 AM–2:00 PM daily. The website says Monday to Friday, 9 AM–2 PM.",
+      "Your printed café menu says 9:00 AM–2:00 PM daily. The website says Monday to Friday, 11 AM–2 PM.",
       "Tell us which is right. We'll fix the website, and you can check your Google listing shows the same hours.",
     ],
   },

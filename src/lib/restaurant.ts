@@ -41,6 +41,6 @@ export const HOURS = [
   },
   {
     name: "Cafe Hours",
-    rows: [{ days: "Mon–Fri", time: "9 AM–2 PM" }],
+    rows: [{ days: "Mon–Fri", time: "11 AM–2 PM" }],
   },
 ] as const;
