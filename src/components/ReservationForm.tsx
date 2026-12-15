@@ -36,15 +36,16 @@ const noSubscribe = () => () => {};
 const restaurantToday = () =>
   new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
 
-/** Dinner runs from 4 PM; last slot is 30 minutes before close (see HOURS). */
+/** Weekdays open at 4 PM, weekends at 11 AM; last slot is 30 minutes before close (see HOURS). */
 function timeSlots(date: string) {
   const day = new Date(`${date}T12:00`).getDay();
-  const close = day === 5 || day === 6 ? 23 : 22;
+  const open = day === 0 || day === 6 ? 11 : 16;
+  const close = day === 0 ? 21 : day === 5 || day === 6 ? 23 : 22;
   const slots: { value: string; label: string }[] = [];
-  for (let minutes = 16 * 60; minutes < close * 60; minutes += 30) {
+  for (let minutes = open * 60; minutes < close * 60; minutes += 30) {
     const hour = Math.floor(minutes / 60);
     const mins = String(minutes % 60).padStart(2, "0");
-    slots.push({ value: `${hour}:${mins}`, label: `${hour - 12}:${mins} PM` });
+    slots.push({ value: `${hour}:${mins}`, label: `${hour % 12 || 12}:${mins} ${hour < 12 ? "AM" : "PM"}` });
   }
   return slots;
 }
@@ -69,7 +70,7 @@ export default function ReservationForm() {
 
   const date = pickedDate || today;
   const slots = timeSlots(date);
-  // Friday's late slots don't exist on other nights.
+  // Hours differ by day, so a picked time may not exist on the new date.
   const time = slots.some((slot) => slot.value === pickedTime)
     ? pickedTime
     : slots[slots.length - 1].value;

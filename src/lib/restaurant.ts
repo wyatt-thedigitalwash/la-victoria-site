@@ -35,8 +35,9 @@ export const HOURS = [
     name: "Hours",
     rows: [
       { days: "Mon–Thu", time: "4–10 PM" },
-      { days: "Fri–Sat", time: "4–11 PM" },
-      { days: "Sun", time: "4–10 PM" },
+      { days: "Fri", time: "4–11 PM" },
+      { days: "Sat", time: "11 AM–11 PM" },
+      { days: "Sun", time: "11 AM–9 PM" },
     ],
   },
   {
